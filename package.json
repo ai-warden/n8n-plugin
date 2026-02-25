@@ -1,0 +1,53 @@
+{
+  "name": "@ai-warden/n8n",
+  "version": "0.1.0",
+  "description": "AI-Warden security plugin for n8n - Multi-layer defense against prompt injection, command injection, and data leakage in workflows",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "n8n",
+    "n8n-plugin",
+    "security",
+    "ai-warden",
+    "prompt-injection",
+    "workflow-security",
+    "pii-detection",
+    "ai-security"
+  ],
+  "author": "AI-Warden Security <lars.drax@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai-warden/n8n-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ai-warden/n8n-plugin/issues"
+  },
+  "homepage": "https://ai-warden.io",
+  "n8n": {
+    "credentials": [
+      "dist/credentials/AIWardenApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AIWardenValidator/AIWardenValidator.node.js"
+    ]
+  },
+  "dependencies": {
+    "ai-warden": "^1.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "n8n-workflow": "^1.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.0.0"
+  }
+}
